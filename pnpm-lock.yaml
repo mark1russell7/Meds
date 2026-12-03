@@ -37,8 +37,8 @@ importers:
         specifier: ^0.62.3
         version: 0.62.3
       '@mark1russell7/cue':
-        specifier: github:mark1russell7/cue#55d0ce98ea4cd2dd950759990466876f9ae146bc
-        version: https://codeload.github.com/mark1russell7/cue/tar.gz/55d0ce98ea4cd2dd950759990466876f9ae146bc
+        specifier: ^2.1.5
+        version: 2.1.5
       '@mark1russell7/template-cli':
         specifier: ^0.1.2
         version: 0.1.15
@@ -1051,12 +1051,6 @@ packages:
 
   '@mark1russell7/cue@2.1.5':
     resolution: {integrity: sha512-mmlHp9mw0YL7NCwF0bZclVclRkycDL7+hPTPyOqvKDjLz5U1ebSKlxb5VMKm5RMZyjGxwzEQdyJ+I15XaP63kQ==}
-    engines: {node: '>=22'}
-    hasBin: true
-
-  '@mark1russell7/cue@https://codeload.github.com/mark1russell7/cue/tar.gz/55d0ce98ea4cd2dd950759990466876f9ae146bc':
-    resolution: {tarball: https://codeload.github.com/mark1russell7/cue/tar.gz/55d0ce98ea4cd2dd950759990466876f9ae146bc}
-    version: 2.1.4
     engines: {node: '>=22'}
     hasBin: true
 
@@ -4575,8 +4569,6 @@ snapshots:
       yaml: 2.9.1
 
   '@mark1russell7/cue@2.1.5': {}
-
-  '@mark1russell7/cue@https://codeload.github.com/mark1russell7/cue/tar.gz/55d0ce98ea4cd2dd950759990466876f9ae146bc': {}
 
   '@mark1russell7/rigor-generators@0.2.8': {}
 
