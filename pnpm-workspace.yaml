@@ -4,7 +4,6 @@ packages:
   - "site"
 
 onlyBuiltDependencies:
-  - "@mark1russell7/cue"
   - esbuild
 
 # Our own packages: the release train updates them, so the release age check of pnpm does not apply to them.
