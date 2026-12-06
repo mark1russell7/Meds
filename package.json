@@ -19,7 +19,7 @@
     "@mark1russell7/cue": "^2.1.5",
     "@mark1russell7/template-cli": "^0.1.2",
     "tsx": "^4.23.15",
-    "typescript": "^5.7.2"
+    "typescript": "^7.0.0"
   },
   "conventions": {
     "rules": {
