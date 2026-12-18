@@ -33,7 +33,7 @@ overrides:
   "node-forge@<1.4.3": "^1.4.3"
   "postcss@<8.5.18": "^8.5.32"
   "shell-quote@<1.9.0": "^1.12.0"
-  "ws@>=6 <6.2.4": "^6.2.6"
+  "ws@>=6 <6.2.4": "^8.0.0"
   "ws@>=7 <7.5.11": "^7.5.13"
   # The Expo 54 tools use minimatch 9 and 10 and glob 13. The fixes are only in new major lines: minimatch 11.0.1
   # (GHSA-g3hv-75wg-m249) and glob 14.0.2 (GHSA-3g3m-2fjr-6pw4). The job ci of ci.yml starts the Expo tools as their gate.
