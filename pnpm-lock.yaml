@@ -35,7 +35,7 @@ importers:
     devDependencies:
       '@mark1russell7/conventions':
         specifier: ^0.68.0
-        version: 0.68.2
+        version: 0.68.4
       '@mark1russell7/cue':
         specifier: ^2.1.5
         version: 2.1.5
@@ -1044,8 +1044,8 @@ packages:
     resolution: {integrity: sha512-gUZF7TJ4cQRvh4V3jQNSIzRNzMpGcI8u9MdfGbrR7rE7pkiOB+xbM45b3EWwK0YXu2FQpDEHUx/JjIQIMDOIXg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/conventions@0.68.2':
-    resolution: {integrity: sha512-V4lKTFPOUyJtb6uHTMZzPDLBb2a5nhRfJEJKHNKpXBnlK3N6sxPNFEUxoq5BcMyDf2CuSNVm7wJ60ZOwmc94Ag==}
+  '@mark1russell7/conventions@0.68.4':
+    resolution: {integrity: sha512-606/xbtrR64DJ0bs/kEomdYiaZs2Oxek+ovjzcMGX8C6VLPJY4cEn+B0sNWtl4z9MjoJnpNSyWccIULiDj/DNA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -2032,6 +2032,7 @@ packages:
 
   fontfaceobserver@2.3.0:
     resolution: {integrity: sha512-6FPvD/IVyT4ZlNe7Wcn5Fb/4ChigpucKYSvD6a+0iMoLn2inpo711eyIcKjmDtE5XNcgAkSH9uN/nfAeZzHEfg==}
+    deprecated: No longer maintained. All modern browsers support the CSS Font Loading API (document.fonts and FontFace); use that instead.
 
   freeport-async@2.0.0:
     resolution: {integrity: sha512-K7od3Uw45AJg00XUmy15+Hae2hOcgKcmN3/EF6Y7i01O0gaqiRx8sUSpsb9+BRNL8RPBrhzPsVfy8q9ADlJuWQ==}
@@ -4574,7 +4575,7 @@ snapshots:
 
   '@mark1russell7/code-shape@0.0.2': {}
 
-  '@mark1russell7/conventions@0.68.2':
+  '@mark1russell7/conventions@0.68.4':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
       '@mark1russell7/text': 0.0.38
