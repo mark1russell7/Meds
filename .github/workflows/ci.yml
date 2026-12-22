@@ -27,21 +27,28 @@ jobs:
   ci:
     uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
     with:
-      # The gate of the overrides of the Expo tools (pnpm-workspace.yaml). Their users are @expo/cli, @expo/config and
-      # @expo/fingerprint, so the gate starts those tools. The script build of packages/app exports android.
+      # The gate of the Expo SDK, of app.json and of the overrides of the Expo tools (pnpm-workspace.yaml). The script
+      # build of packages/app exports android.
       # 1. An export for ios. 2. expo-doctor. 3. The fingerprint of the installed @expo/fingerprint, with the overrides,
       # is the fingerprint of the same version from the registry outside the workspace, with its own dependencies.
-      # The same hash tells that the new glob and minimatch find the same files.
+      # The same hash tells that the new minimatch finds the same files. 4. expo prebuild makes the native projects of
+      # the two platforms from app.json, and each one has the splash image. It changes package.json, so git restores it.
       run: |
         set -euo pipefail
         app="$PWD/packages/app"
         (cd "$app" && pnpm exec expo export --platform ios --output-dir "$RUNNER_TEMP/export-ios")
-        (cd "$app" && pnpm dlx expo-doctor@1.21.6)
+        (cd "$app" && pnpm dlx expo-doctor@1.21.9)
         fingerprint_hash() { node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>{const f=JSON.parse(s);console.log(f.hash);console.error(`${f.sources.length} sources`)})'; }
         ours=$(cd "$app" && pnpm exec fingerprint "$app" | fingerprint_hash)
-        theirs=$(cd "$RUNNER_TEMP" && pnpm dlx @expo/fingerprint@0.15.5 "$app" | fingerprint_hash)
+        version=$(cd "$app" && node -p 'const at=require("node:fs").realpathSync("node_modules/expo");require(require.resolve("@expo/fingerprint/package.json",{paths:[at]})).version')
+        theirs=$(cd "$RUNNER_TEMP" && pnpm dlx "@expo/fingerprint@$version" "$app" | fingerprint_hash)
         echo "fingerprint with the overrides: $ours, from the registry: $theirs"
         [ "$ours" = "$theirs" ]
+        (cd "$app" && CI=1 pnpm exec expo prebuild --no-install --platform all)
+        test -d "$app/ios/meds/Images.xcassets/SplashScreenLogo.imageset"
+        grep -q windowSplashScreenAnimatedIcon "$app/android/app/src/main/res/values/styles.xml"
+        rm -r "$app/ios" "$app/android"
+        git -C "$app" checkout -- package.json
 
   # Each preset of `pnpm package add` makes a package, and that package passes its typecheck and its tests.
   # The tests of the preset service hold its entry to describe() and lint() of @mark1russell7/service (OTH-5).

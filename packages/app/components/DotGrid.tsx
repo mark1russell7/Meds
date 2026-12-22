@@ -17,7 +17,7 @@ export function DotGrid() {
   }, [width, height]);
 
   return (
-    <View style={s.container} pointerEvents="none">
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
       {dots.map((d) => (
         <View key={d.id} style={[s.dot, { left: d.x, top: d.y }]} />
       ))}
@@ -26,7 +26,6 @@ export function DotGrid() {
 }
 
 const s = StyleSheet.create({
-  container: { ...StyleSheet.absoluteFillObject },
   dot: {
     position: 'absolute',
     width: 2,
