@@ -24,34 +24,12 @@ trustPolicyExclude:
   - "@mark1russell7/*"
   - "@procedures/*"
 
-# The security fixes of transitive dependencies (the Dependabot and osv-scanner alerts of 2026-11-08).
-# Each key names only the vulnerable versions, so the newer major lines stay as they are.
+# The security fixes of transitive dependencies. Each key names only the vulnerable versions, so a newer major line
+# stays as it is.
 overrides:
-  "brace-expansion@<1.1.20": "^5.0.0"
-  "js-yaml@>=3 <3.15.2": "^3.15.2"
-  # @expo/cli and @expo/code-signing-certificates use node-forge 1.4.2. Version 1.4.3 fixes its 3 medium and 1 low alerts.
-  "node-forge@<1.4.3": "^1.4.3"
-  "postcss@<8.5.18": "^8.5.32"
-  "shell-quote@<1.9.0": "^1.12.0"
-  "ws@>=6 <6.2.4": "^6.2.6"
-  "ws@>=7 <7.5.11": "^7.5.13"
-  # The Expo 54 tools use minimatch 9 and 10 and glob 13. The fixes are only in new major lines: minimatch 11.0.1
-  # (GHSA-g3hv-75wg-m249) and glob 14.0.2 (GHSA-3g3m-2fjr-6pw4). The job ci of ci.yml starts the Expo tools as their gate.
-  "minimatch@>=7 <11.0.1": "^11.0.1"
-  "glob@>=9 <14.0.2": "^15.0.0"
-  # @expo/metro 54.2.0, the last version for Expo SDK 54, pins metro 0.83.3. That metro uses image-size 1, which has
-  # no fixed version. Metro 0.83.8 does not use image-size, and react-native 0.81.5 uses 0.83.8 already.
-  "metro@0.83.3": "0.88.1"
-  "metro-babel-transformer@0.83.3": "0.88.1"
-  "metro-cache@0.83.3": "0.88.1"
-  "metro-cache-key@0.83.3": "0.88.1"
-  "metro-config@0.83.3": "0.88.1"
-  "metro-core@0.83.3": "0.88.1"
-  "metro-file-map@0.83.3": "0.88.1"
-  "metro-minify-terser@0.83.3": "0.88.1"
-  "metro-resolver@0.83.3": "0.88.1"
-  "metro-runtime@0.83.3": "0.88.1"
-  "metro-source-map@0.83.3": "0.88.1"
-  "metro-symbolicate@0.83.3": "0.88.1"
-  "metro-transform-plugins@0.83.3": "0.88.1"
-  "metro-transform-worker@0.83.3": "0.88.1"
+  # @expo/fingerprint 0.22 of Expo SDK 58 uses minimatch 10. The fixes are only in the line 11: GHSA-g3hv-75wg-m249 and
+  # GHSA-c859-jr93-m5j4. The job ci of ci.yml starts the fingerprint tool as the gate of this override.
+  "minimatch@>=7 <11.0.10": "^11.0.21"
+  # `expo prebuild` uses xcode, which reads plist files with plist 3. The fix is only in plist 5: GHSA-rwwr-mcmf-whxp.
+  # The job ci of ci.yml starts `expo prebuild` as the gate of this override.
+  "plist@<5.0.1": "^5.0.1"
